@@ -1,8 +1,11 @@
 # uikit
 
 `@aspyn-io/uikit`: the shared React components and styles for Aspyn's web apps, in TypeScript with Tailwind and
-Flowbite. Every merge to `main` publishes a new version to GitHub Packages and the Storybook to GitHub Pages; an app
-takes the new version by bumping its dependency.
+Flowbite. A merge to `main` publishes a `0.0.0-unstable.<timestamp>` version to GitHub Packages, tagged `latest`
+(`.github/workflows/publish.yml`), and the Storybook to GitHub Pages (`.github/workflows/storybook.yml`); a GitHub
+release publishes its tag's version. Dependabot's merges are the exception: `github-actions` makes them with the
+workflow's token, which starts no workflow, so the newest version can be older than `main`. `ui`, `recruit-portal`
+and `socrates-ui` each pin a version in their lockfile and take a new one only when they bump it.
 
 ## Checks
 

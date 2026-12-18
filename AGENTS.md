@@ -9,8 +9,13 @@ and `socrates-ui` each pin a version in their lockfile and take a new one only w
 
 ## Checks
 
-`.github/workflows/npm.yml` runs two jobs on every pull request: `lint`, which runs the `package.json` script `lint`,
-and `test`, which runs `build`. The repository has no tests.
+`.github/workflows/npm.yml` runs two jobs on every pull request. Run the same commands before you push:
+
+- `npm run lint`: ESLint. `npx eslint . --fix` fixes what it can.
+- `npm run build`: `tsup`, which bundles `src/index.tsx` as ESM and CommonJS with type declarations. The job is named
+  `test`, but the repository has no tests.
+
+No pull request builds the Storybook: only a merge does. After changing a story, run `npm run build:storybook`.
 
 ## Rules here
 

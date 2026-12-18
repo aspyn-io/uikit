@@ -19,11 +19,14 @@ No pull request builds the Storybook: only a merge does. After changing a story,
 
 ## Rules here
 
-None recorded yet.
+- A component is in the package only if `src/index.tsx` exports it: it is `tsup`'s one entry (`tsup.config.ts`). A
+  story puts a component in the Storybook, not in the package: `Breadcrumb` and `SubscriptionCard` have stories and
+  no export.
 
 ## Testing by hand
 
-Viewing the components in Storybook, and trying a local build inside an app: `README.md`.
+Viewing the components in Storybook (`npm run storybook`, on port 6006), and trying a local build inside an app:
+`README.md`.
 
 ## Where to look
 

@@ -36,5 +36,8 @@ Viewing the components in Storybook (`npm run storybook`, on port 6006), and try
 
 ## Platform rules
 
+These pages are in [aspyn-io/std](https://github.com/aspyn-io/std), not in this repository. Mission Control's agents
+have a copy; on a laptop, clone it beside this one.
+
 - Which shared library to use and how each is released: `std/platform/libraries.md`
 - What a merge does, and the order for a change that spans repositories: `std/platform/path-to-production.md`

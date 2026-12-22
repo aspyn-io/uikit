@@ -17,6 +17,9 @@ CI reference, not a local checklist. On pull requests targeting `main`, the
 - `npm run build --if-present`: `tsup` bundles `src/index.tsx` as ESM and CommonJS with type declarations. The job is named
   `test`, but the repository has no tests.
 
+`main` requires the `lint` and `test` checks by job name. Renaming either job blocks every pull request until the
+branch rule names the new check, so change both together.
+
 The [Storybook workflow](.github/workflows/storybook.yml) runs on pushes to `main` or manual dispatch, not PRs.
 For local checks, start with [Validate a change locally](README.md#validate-a-change-locally).
 
@@ -25,6 +28,9 @@ For local checks, start with [Validate a change locally](README.md#validate-a-ch
 - A component is in the package only if `src/index.tsx` exports it: it is `tsup`'s one entry (`tsup.config.ts`). A
   story puts a component in the Storybook, not in the package: `Breadcrumb` and `SubscriptionCard` have stories and
   no export.
+- Don't export `Breadcrumb` or `SubscriptionCard`, or build on them, without asking. No app uses either: `ui` has its
+  own `Breadcrumb` (`src/components/Breadcrumb.tsx`, with `ui`'s `Link`), and customer-portal, which doesn't use this
+  package, has its own `SubscriptionCard`.
 
 ## Testing by hand
 

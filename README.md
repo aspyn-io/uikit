@@ -26,6 +26,19 @@ npm install
 npm run storybook
 ```
 
+### Validate a change locally
+
+After installing dependencies, lint only the files you changed. For example:
+
+```sh
+npm exec -- eslint src/components/Breadcrumb.tsx src/stories/Breadcrumb.stories.tsx
+```
+
+- For component changes, open the affected story at `http://localhost:6006`. For story or Storybook configuration
+  changes, run `npm run build:storybook` as well; PR CI does not build Storybook.
+- For changes to the package's public exports, types, or bundling, run `npm run build`. To check consumer behavior,
+  [try the local package in an app](#local-package-development).
+
 ## Git Hooks
 
 This project uses Husky and lint-staged to run checks before each commit and push. This ensures code quality, consistent formatting, and successful builds.
